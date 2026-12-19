@@ -38,8 +38,8 @@ test('el pie, sin cambiar, con su UTM', () => {
 test('el parte de ejemplo es la plantilla con otro bloque PARTE, y sus capturas existen', () => {
   assert.equal(ejemplo.replace(BLOQUE, ''), plantilla.replace(BLOQUE, ''));
   const p = parte(ejemplo);
-  assert.equal(p.pruebas.length, 12);
-  assert.deepEqual(p.pruebas.map((x) => x.n), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.equal(p.pruebas.length, 13);
+  assert.deepEqual(p.pruebas.map((x) => x.n), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
   for (const x of p.pruebas) {
     assert.ok(['aguanta', 'dobla', 'rompe', 'falta', 'noaplica'].includes(x.estado), `${x.n}: ${x.estado}`);
     assert.ok(['probado', 'codigo'].includes(x.como), `${x.n}: ${x.como}`);

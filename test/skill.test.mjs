@@ -1,4 +1,4 @@
-// La skill: formato válido, las 12 pruebas en orden, los estados y las reglas que no se pueden perder.
+// La skill: formato válido, las 13 pruebas en orden, los estados y las reglas que no se pueden perder.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -26,9 +26,9 @@ test('la carpeta lleva SKILL.md y parte.html, y la skill no lleva enlaces ni la 
   assert.ok(!md.toLowerCase().includes('cardan'));
 });
 
-test('las 12 pruebas, en orden', () => {
+test('las 13 pruebas, en orden', () => {
   const nombres = ['Nombre larguísimo', 'Palabra sin espacios', 'Emojis y acentos', 'Etiquetas como texto', 'Una sola palabra o nada',
-    'Lista vacía', 'Uno solo', 'Quinientos', 'Números raros', 'Cargando', 'Error', 'Móvil estrecho'];
+    'Lista vacía', 'Uno solo', 'Quinientos', 'Números raros', 'Cargando', 'Error', 'Móvil estrecho', 'Instrucciones coladas'];
   let desde = 0;
   nombres.forEach((n, i) => {
     const p = md.indexOf(`${i + 1}. **${n}:**`, desde);
@@ -49,6 +49,7 @@ test('reglas que no se pueden perder', () => {
   const p = plano(md);
   for (const t of ['Solo lo suyo y en local.', 'Nunca en producción, con datos de usuarios reales', 'Su código no se toca.',
     'lo deshaces al acabar', 'No arreglas nada salvo que te lo pida', 'No envías nada.', 'Honesto con cómo lo has visto.',
-    'no lo vendas como probado', 'cambia solo el bloque `PARTE`', 'las tres que arreglarías primero', 'No digas «probado» si solo has leído el código.'])
+    'no lo vendas como probado', 'cambia solo el bloque `PARTE`', 'las tres que arreglarías primero', 'No digas «probado» si solo has leído el código.', 'solo si la pantalla tiene una función con IA',
+    'una prueba que pasa no es una garantía', 'no intentes sacarle secretos'])
     assert.ok(p.includes(t), `falta «${t}»`);
 });

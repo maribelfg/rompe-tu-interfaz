@@ -1,7 +1,7 @@
 {
   "name": "rompe-tu-interfaz",
   "version": "0.1.0",
-  "description": "Una skill para tu agente que prueba tu pantalla o tu prototipo con 12 datos raros y te entrega un parte de daños: lo que aguanta, lo que se dobla y lo que se rompe.",
+  "description": "Una skill para tu agente que prueba tu pantalla o tu prototipo con 13 datos raros y te entrega un parte de daños: lo que aguanta, lo que se dobla y lo que se rompe.",
   "license": "MIT",
   "author": "Cardan School",
   "homepage": "https://github.com/CardanSchool/rompe-tu-interfaz#readme",

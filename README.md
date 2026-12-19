@@ -1,7 +1,7 @@
 # Rompe tu interfaz
 
 Tus usuarios no se llaman «Ana Ruiz». Uno tendrá un apellido compuesto, otro un emoji en el nombre y otro 500 tareas.
-Esta skill para tu agente prueba tu pantalla o tu prototipo con 12 datos raros antes de que lleguen ellos, y te
+Esta skill para tu agente prueba tu pantalla o tu prototipo con 13 datos raros antes de que lleguen ellos, y te
 entrega un **parte de daños**: lo que aguanta ✅, lo que se dobla 〰️, lo que se rompe 💥 y lo que falta ⬜, con
 capturas y un arreglo para cada cosa.
 
@@ -18,14 +18,14 @@ Te la instala y la prueba contigo. A partir de ahí, con tu prototipo abierto en
 > Rompe mi interfaz: la pantalla de tareas
 
 Para verla sin nada tuyo, abre [`ejemplo/parte-de-danos/parte.html`](ejemplo/parte-de-danos/parte.html): es el parte
-de [`ejemplo/equipo.html`](ejemplo/equipo.html), un directorio de equipo frágil a propósito. De 12 pruebas, aguanta
+de [`ejemplo/equipo.html`](ejemplo/equipo.html), un directorio de equipo frágil a propósito. De 13 pruebas, aguanta
 una.
 
-## Las 12 pruebas
+## Las 13 pruebas
 
-| Textos | Cantidades | Estados | Pantalla |
-|---|---|---|---|
-| Nombre larguísimo · Palabra sin espacios · Emojis y acentos · Etiquetas como texto · Una sola palabra o nada | Lista vacía · Uno solo · Quinientos · Números raros | Cargando · Error | Móvil estrecho |
+| Textos | Cantidades | Estados | Pantalla | IA |
+|---|---|---|---|---|
+| Nombre larguísimo · Palabra sin espacios · Emojis y acentos · Etiquetas como texto · Una sola palabra o nada | Lista vacía · Uno solo · Quinientos · Números raros | Cargando · Error | Móvil estrecho | Instrucciones coladas (solo si la pantalla tiene IA) |
 
 Si tu agente puede abrir un navegador, prueba de verdad y hace capturas. Si no, lee el código y el parte lo dice
 («visto en el código»).
@@ -38,7 +38,7 @@ listas extensas antes que un usuario. Esta es una versión propia, en español y
 | Archivo | Qué es |
 |---|---|
 | `AGENTS.md` | Las instrucciones que sigue tu agente para instalarla |
-| `skill/rompe-tu-interfaz/SKILL.md` | La skill: las 12 pruebas y cómo hacerlas |
+| `skill/rompe-tu-interfaz/SKILL.md` | La skill: las 13 pruebas y cómo hacerlas |
 | `skill/rompe-tu-interfaz/parte.html` | La página del parte de daños. Tu agente solo cambia el bloque `PARTE` |
 | `ejemplo/` | Una pantalla frágil para probarla y su parte de daños, con capturas |
 | `test/` | Los tests: `npm test`, sin dependencias (Node 18 o superior) |

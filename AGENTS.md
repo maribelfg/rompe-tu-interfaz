@@ -10,7 +10,7 @@ final.
 
 Lo que sale es **una skill**: unas instrucciones que su agente guarda y usa cada vez que diga «rompe mi interfaz».
 Son dos archivos, en la carpeta [`skill/rompe-tu-interfaz/`](skill/rompe-tu-interfaz/) de este repo: `SKILL.md` (las
-12 pruebas y cómo hacerlas) y `parte.html` (la página del parte de daños). **Tú no los escribes: los copias tal
+13 pruebas y cómo hacerlas) y `parte.html` (la página del parte de daños). **Tú no los escribes: los copias tal
 cual**, sin resumir, recortar ni «mejorar» nada.
 
 ## 1. Lo que vale siempre
@@ -29,8 +29,8 @@ cual**, sin resumir, recortar ni «mejorar» nada.
 
 ## 2. Los pasos
 
-1. **Primer mensaje:** en dos líneas, qué vais a hacer (instalar una skill que prueba su pantalla con 12 datos raros,
-   como nombres larguísimos, emojis, listas vacías o de 500 y el móvil estrecho, y le entrega un parte de daños con lo
+1. **Primer mensaje:** en dos líneas, qué vais a hacer (instalar una skill que prueba su pantalla con 13 datos raros,
+   como nombres larguísimos, emojis, listas vacías o de 500, el móvil estrecho e instrucciones coladas si tiene IA, y le entrega un parte de daños con lo
    que aguanta y lo que se rompe) y que es un minuto.
 2. **Dónde la guardas:**
    - **Si eres Claude Code:** la carpeta entera en `~/.claude/skills/rompe-tu-interfaz/` (para todos sus proyectos),
