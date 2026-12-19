@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestro equipo</title>
+<!-- Pantalla de ejemplo para Rompe tu interfaz. Es frágil a propósito: no la copies en un producto de verdad. -->
+<style>
+body{margin:0;background:#F7F5F1;color:#1A1714;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{padding:32px}
+h1{font:700 32px Georgia,serif;margin:0 0 4px}
+.cuenta{color:#6B6560;margin:0 0 24px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,320px);gap:16px}
+.persona{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #DDD7CE;border-radius:10px;padding:14px;height:72px}
+.avatar{flex:none;width:44px;height:44px;border-radius:50%;background:#C4693A;color:#1A1714;display:grid;place-items:center;font-weight:700}
+.nombre{font-weight:600;white-space:nowrap}
+.rol{color:#6B6560;font-size:14px}
+.correo{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Nuestro equipo</h1>
+<p class="cuenta" id="cuenta"></p>
+<div class="rejilla" id="rejilla"></div>
+</main>
+<script>
+// Los datos de la pantalla. Rompe tu interfaz los cambia en una copia para probarla.
+const EQUIPO = [
+  { nombre: "Ana Ruiz", rol: "Product Manager", correo: "ana@ejemplo.com" },
+  { nombre: "Bruno Sanz", rol: "Diseño", correo: "bruno@ejemplo.com" },
+  { nombre: "Carla Vidal", rol: "Desarrollo", correo: "carla@ejemplo.com" },
+  { nombre: "Dani Mora", rol: "Datos", correo: "dani@ejemplo.com" }
+];
+
+document.getElementById('cuenta').textContent = EQUIPO.length + ' personas';
+document.getElementById('rejilla').innerHTML = EQUIPO.map((p) =>
+  '<div class="persona"><div class="avatar">' + p.nombre[0] + p.nombre.split(' ')[1][0] + '</div>' +
+  '<div><div class="nombre">' + p.nombre + '</div><div class="rol">' + p.rol + '</div><div class="correo">' + p.correo + '</div></div></div>'
+).join('');
+</script>
+</body>
+</html>

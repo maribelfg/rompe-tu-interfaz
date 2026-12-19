@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Parte de daños</title>
+<style>
+:root{--fondo:#F7F5F1;--tinta:#1A1714;--suave:#6B6560;--linea:#DDD7CE;--caja:#FFFFFF;--acento:#C4693A;--aguanta:#3C7A5A;--dobla:#B8862A;--rompe:#B4472A;--falta:#6B6560}
+@media (prefers-color-scheme:dark){:root{--fondo:#1A1714;--tinta:#F7F5F1;--suave:#B5ADA4;--linea:#3A3530;--caja:#26221E;--aguanta:#6DB38E;--dobla:#E0B356;--rompe:#E37A5C;--falta:#B5ADA4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 16px 32px}
+h1{font:700 clamp(32px,7vw,48px)/1.05 Georgia,"Times New Roman",serif;margin:0 0 6px}
+.sub{color:var(--suave);margin:0 0 22px}
+.marcador{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 28px}
+.cifra{background:var(--caja);border:1px solid var(--linea);border-radius:10px;padding:12px 14px;border-top:5px solid var(--c)}
+.cifra b{display:block;font:700 34px/1 Georgia,serif}
+.cifra span{color:var(--suave);font-size:14px}
+h2{font:700 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acento);margin:26px 0 10px;border-bottom:1px solid var(--linea);padding-bottom:6px}
+.prueba{background:var(--caja);border:1px solid var(--linea);border-left:5px solid var(--c);border-radius:10px;padding:14px 16px;margin:0 0 12px}
+.cabeza{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.cabeza strong{font-size:17px}
+.estado{font:700 13px system-ui,sans-serif;color:var(--c);white-space:nowrap}
+code{display:block;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--suave);margin:6px 0;overflow-wrap:anywhere}
+.que{margin:6px 0 0}
+.arreglo{margin:6px 0 0;color:var(--suave)}
+.arreglo b{color:var(--tinta)}
+.visto{font-size:13px;color:var(--suave);margin-top:6px}
+img{display:block;max-width:100%;max-height:340px;margin-top:10px;border:1px solid var(--linea);border-radius:6px}
+footer{margin-top:32px;color:var(--suave);font-size:13px}
+footer a{color:inherit}
+@media (max-width:560px){.marcador{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Parte de daños</h1>
+<p class="sub" id="sub"></p>
+<div class="marcador" id="marcador"></div>
+<div id="pruebas"></div>
+<footer>Hecho con Rompe tu interfaz · Cardan School · <a href="https://www.cardanschool.com/es?utm_source=rompe-tu-interfaz&amp;utm_medium=parte&amp;utm_campaign=adviento-2026">www.cardanschool.com</a></footer>
+</main>
+<script>
+// Lo único que cambia el agente: este bloque. El resto de la página, tal cual.
+const PARTE = {
+  "pantalla": "Nuestro equipo (ejemplo/equipo.html)",
+  "fecha": "19/12/2026",
+  "pruebas": [
+    {
+      "n": 1,
+      "prueba": "Nombre larguísimo",
+      "dato": "María de los Ángeles Fernández-Villaverde de la Concepción Rodríguez",
+      "estado": "rompe",
+      "que": "El nombre se sale de la tarjeta y se corta a media palabra. Y las iniciales salen «Md», de «María de».",
+      "arreglo": "Deja que el nombre ocupe dos líneas y saca las iniciales de la primera y la última palabra.",
+      "como": "probado",
+      "captura": "capturas/01.png"
+    },
+    {
+      "n": 2,
+      "prueba": "Palabra sin espacios",
+      "dato": "maria.de.los.angeles.fernandez@departamento-de-producto.ejemplo.com",
+      "estado": "rompe",
+      "que": "El correo no tiene dónde partirse y se sale de la tarjeta.",
+      "arreglo": "Añade overflow-wrap: anywhere al correo, o córtalo con «…» y enséñalo entero al pasar por encima.",
+      "como": "probado",
+      "captura": "capturas/02.png"
+    },
+    {
+      "n": 3,
+      "prueba": "Emojis y acentos",
+      "dato": "Ñuño Ólafsson 👩🏽‍💻",
+      "estado": "aguanta",
+      "que": "Se ve bien, con sus acentos y el emoji, y las iniciales salen «ÑÓ».",
+      "como": "probado",
+      "captura": "capturas/03.png"
+    },
+    {
+      "n": 4,
+      "prueba": "Etiquetas como texto",
+      "dato": "<b>Ana</b> & «Bruno»",
+      "estado": "rompe",
+      "que": "El nombre sale en negrita: la pantalla pinta lo que escribe el usuario como HTML. Con otra etiqueta, alguien podría colar código.",
+      "arreglo": "Pon los textos con textContent en lugar de innerHTML.",
+      "como": "probado",
+      "captura": "capturas/04.png"
+    },
+    {
+      "n": 5,
+      "prueba": "Una sola palabra o nada",
+      "dato": "Cher",
+      "estado": "rompe",
+      "que": "Con un nombre sin apellido la página falla entera y no sale ninguna tarjeta, aunque arriba dice «3 personas».",
+      "arreglo": "No des por hecho que hay apellido: si no lo hay, usa solo la primera letra.",
+      "como": "probado",
+      "captura": "capturas/05.png"
+    },
+    {
+      "n": 6,
+      "prueba": "Lista vacía",
+      "dato": "0 elementos",
+      "estado": "falta",
+      "que": "Dice «0 personas» y debajo no hay nada. No explica qué hacer.",
+      "arreglo": "Un estado vacío: «Todavía no hay nadie en el equipo» y un botón para invitar.",
+      "como": "probado",
+      "captura": "capturas/06.png"
+    },
+    {
+      "n": 7,
+      "prueba": "Uno solo",
+      "dato": "1 elemento",
+      "estado": "dobla",
+      "que": "Dice «1 personas».",
+      "arreglo": "Singular y plural: «1 persona», «2 personas».",
+      "como": "probado",
+      "captura": "capturas/07.png"
+    },
+    {
+      "n": 8,
+      "prueba": "Quinientos",
+      "dato": "500 elementos",
+      "estado": "dobla",
+      "que": "Salen las 500 tarjetas seguidas, sin buscador ni filtros. Se puede usar, pero hay que bajar mucho.",
+      "arreglo": "Un buscador por nombre o rol, o enseñar 50 y un botón «Ver más».",
+      "como": "probado",
+      "captura": "capturas/08.png"
+    },
+    {
+      "n": 9,
+      "prueba": "Números raros",
+      "dato": "0, -1 y 1234567890,99",
+      "estado": "noaplica",
+      "que": "La pantalla no enseña cifras.",
+      "como": "codigo"
+    },
+    {
+      "n": 10,
+      "prueba": "Cargando",
+      "dato": "Red lenta",
+      "estado": "falta",
+      "que": "Los datos van dentro de la página, así que hoy no carga nada. Cuando vengan de un servidor, no hay nada que avise de que está cargando.",
+      "arreglo": "Un aviso de «Cargando el equipo…» mientras llegan los datos.",
+      "como": "codigo"
+    },
+    {
+      "n": 11,
+      "prueba": "Error",
+      "dato": "Sin conexión",
+      "estado": "falta",
+      "que": "No hay pantalla de error: si los datos no llegan, la página se quedará en blanco.",
+      "arreglo": "Un mensaje que diga qué ha pasado y un botón «Reintentar».",
+      "como": "codigo"
+    },
+    {
+      "n": 12,
+      "prueba": "Móvil estrecho",
+      "dato": "320 píxeles de ancho",
+      "estado": "rompe",
+      "que": "Las tarjetas miden 320 píxeles fijos más el margen, así que no caben: sale una barra horizontal y se cortan por la derecha.",
+      "arreglo": "Columnas flexibles: repeat(auto-fill, minmax(260px, 1fr)) y menos margen en el móvil.",
+      "como": "probado",
+      "captura": "capturas/12.png"
+    }
+  ]
+};
+
+const ESTADOS = {
+  aguanta: ['✅ Aguanta', 'var(--aguanta)'],
+  dobla: ['〰️ Se dobla', 'var(--dobla)'],
+  rompe: ['💥 Se rompe', 'var(--rompe)'],
+  falta: ['⬜ Falta', 'var(--falta)'],
+  noaplica: ['No aplica', 'var(--falta)'],
+  sinprobar: ['Sin probar', 'var(--falta)']
+};
+const GRUPOS = [['Textos', 1, 5], ['Cantidades', 6, 9], ['Estados', 10, 11], ['Pantalla', 12, 12]];
+const CAPTURA = /^capturas\/[\w.-]+\.(png|jpe?g|webp)$/i;
+
+const el = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = String(texto); return e; };
+const pruebas = (Array.isArray(PARTE.pruebas) ? PARTE.pruebas : []).filter((p) => p && typeof p === 'object');
+const estado = (p) => (ESTADOS[p.estado] ? p.estado : 'sinprobar');
+
+document.getElementById('sub').textContent = [PARTE.pantalla, PARTE.fecha].filter(Boolean).join(' · ');
+document.title = `Parte de daños · ${PARTE.pantalla || ''}`;
+
+const marcador = document.getElementById('marcador');
+for (const [k, txt] of [['aguanta', 'aguantan'], ['dobla', 'se doblan'], ['rompe', 'se rompen'], ['falta', 'faltan']]) {
+  const c = el('div', 'cifra'); c.style.setProperty('--c', ESTADOS[k][1]);
+  c.append(el('b', null, pruebas.filter((p) => estado(p) === k).length), el('span', null, txt));
+  marcador.append(c);
+}
+
+const caja = document.getElementById('pruebas');
+for (const [grupo, desde, hasta] of GRUPOS) {
+  const del = pruebas.filter((p) => Number(p.n) >= desde && Number(p.n) <= hasta);
+  if (!del.length) continue;
+  caja.append(el('h2', null, grupo));
+  for (const p of del) {
+    const [txt, color] = ESTADOS[estado(p)];
+    const d = el('article', 'prueba'); d.style.setProperty('--c', color);
+    const cab = el('div', 'cabeza'); cab.append(el('strong', null, `${p.n}. ${p.prueba || ''}`), el('span', 'estado', txt));
+    d.append(cab);
+    if (p.dato) d.append(el('code', null, p.dato));
+    if (p.que) d.append(el('p', 'que', p.que));
+    if (p.arreglo && estado(p) !== 'aguanta') { const a = el('p', 'arreglo'); a.append(el('b', null, 'Arreglo: '), document.createTextNode(p.arreglo)); d.append(a); }
+    d.append(el('div', 'visto', p.como === 'codigo' ? 'Visto en el código' : 'Probado en el navegador'));
+    if (typeof p.captura === 'string' && CAPTURA.test(p.captura)) { const i = el('img'); i.src = p.captura; i.alt = `Captura de la prueba ${p.n}: ${p.prueba || ''}`; i.loading = 'lazy'; d.append(i); }
+    caja.append(d);
+  }
+}
+if (!pruebas.length) caja.append(el('p', 'sub', 'Todavía no hay pruebas. Pide a tu agente «rompe mi interfaz».'));
+</script>
+</body>
+</html>
